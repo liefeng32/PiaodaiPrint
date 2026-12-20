@@ -14,6 +14,7 @@
 - 最低系统：Android 8.0（API 26）；targetSdk 34
 - 许可：Apache-2.0（字体为 SIL OFL 1.1，详见 [`FONT-LICENSES.md`](FONT-LICENSES.md)）
 - 仓库不包含签名密钥或任何密码；release 构建需要自备 keystore。
+- 正式版本的证书指纹与验签方式见 [`RELEASE-SIGNING.md`](RELEASE-SIGNING.md)。
 
 1.1.0 是首个为公开开源整理的版本：6 个内置字体全部使用 SIL OFL 1.1 开源字体；仓库不包含签名材料或私有说明；补齐许可证、第三方声明和免责声明。打印协议与排版引擎的行为保持不变。
 
@@ -110,6 +111,7 @@ keytool -genkeypair -v -keystore signing/release.jks -alias release \
 
 - 不要把 `keystore.properties`、`*.jks` 或 `*.keystore` 提交到 Git；`.gitignore` 已排除它们。
 - 同一包名的后续升级必须使用同一把发布密钥。请把密钥保存在安全位置，不要放进仓库、聊天记录或公开 CI 日志。
+- 首个公开开源版本 v1.1.0 使用一把新的发布证书；在此前的私有版本或旧测试包上覆盖安装会因签名不同而失败，需先卸载旧版。
 - 如果团队使用 GitHub Actions 发布，可将密钥作为加密 secret 使用；本仓库的默认 CI 只运行测试和构建 debug 包。
 
 ## 目录结构
