@@ -1,0 +1,14 @@
+.gradle/
+build/
+app/build/
+.idea/
+*.iml
+local.properties
+
+# Local signing material: do not commit to a public repository.
+keystore.properties
+signing/*.jks
+*.jks
+*.keystore
+*.apk
+.kotlin/
